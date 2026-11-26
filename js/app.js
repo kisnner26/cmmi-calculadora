@@ -269,7 +269,7 @@
     return { bg: 'rgb(' + c.join(',') + ')', fg: lum > 0.42 ? '#0a0a0a' : '#ffffff' };
   }
 
-  var ui = { filtro: { crit: false, sinResp: false, sinEv: false, difiere: false, area: '', nivel: '', q: '' }, actual: null, abiertos: {}, cmp: { a: '', b: 'actual' }, scrollA: false };
+  var ui = { guiada: true, filtro: { crit: false, sinResp: false, sinEv: false, difiere: false, area: '', nivel: '', q: '' }, actual: null, abiertos: {}, cmp: { a: '', b: 'actual' }, scrollA: false };
   var VALORES = [['cumple', 'Cumple'], ['parcial', 'Parcial'], ['no', 'No'], ['na', 'No aplica']];
   var VAL_TXT = { cumple: 'Cumple', parcial: 'Parcial', no: 'No', na: 'No aplica', '': 'Sin responder' };
   var MOTIVO_TXT = { sin_evidencia: 'cumple sin evidencia', solo_documento: 'evidencia solo de documento', sin_tipo: 'falta indicar si la evidencia es de ejecución o documento', sin_responder: 'sin responder' };
@@ -399,12 +399,13 @@
       '<div class="q-top"><span class="q-id">' + esc(q.id) + '</span><span class="tag" title="' + esc(G.areas[q.area]) + '">' + esc(q.area) + '</span>' + (q.critica ? '<span class="tag tag--crit">Crítica</span>' : '') +
       '<span class="tag tag--dif" data-dif="' + q.id + '" hidden>Difiere de la sugerencia</span><span class="q-estado" data-estado="' + q.id + '"></span></div>' +
       '<h4 class="q-texto">' + esc(q.texto) + '</h4>' +
+      '<p class="criterio"><strong>Qué observar</strong> ' + esc(q.observable) + '</p>' +
       (d ? '<div class="dato"><strong>' + esc(d.texto) + '</strong><span>' + esc(d.label) + '</span></div>' : '') +
       '<div class="resp"><fieldset><legend class="sr">Respuesta a ' + q.id + '</legend><div class="seg">' + radios + '</div></fieldset>' +
       '<button type="button" class="btn btn--ghost btn--chico btn--sin" data-action="sugerencia" data-id="' + q.id + '">Usar sugerencia: ' + esc(sug) + '</button></div>' +
       '<p class="sim" data-sim="' + q.id + '" aria-live="polite"></p>' +
       '<details class="q-det" data-det="' + q.id + '"><summary><span>Evidencia y detalles</span><span data-evmark="' + q.id + '"></span></summary><div class="q-cuerpo">' +
-      '<dl class="q-meta"><div><dt>Qué es observable</dt><dd>' + esc(q.observable) + '</dd></div><div><dt>Evidencia esperada</dt><dd>' + esc(q.evidencia_esperada) + '</dd></div></dl>' +
+      '<dl class="q-meta"><div><dt>Evidencia esperada</dt><dd>' + esc(q.evidencia_esperada) + '</dd></div></dl>' +
       '<div class="evid"><label class="campo"><span class="micro">Evidencia (texto)</span><textarea data-q="' + q.id + '" data-k="texto" rows="2" placeholder="Qué se observó, dónde y cuándo.">' + esc(r.texto || '') + '</textarea></label>' +
       '<label class="campo"><span class="micro">Enlace a la evidencia</span><input type="url" inputmode="url" data-q="' + q.id + '" data-k="enlace" placeholder="https://" value="' + esc(r.enlace || '') + '"></label>' +
       '<fieldset class="tipo"><legend>Tipo de evidencia</legend><div class="seg">' + tipo + '</div></fieldset></div>' +
@@ -430,8 +431,7 @@
     var nvs = G.niveles.map(function (n) { return '<option value="' + n.n + '">Nivel ' + n.n + '</option>'; }).join('');
     return '<section class="paso" aria-labelledby="titulo-paso">' +
       cab(3, 'Responde', 'con pruebas.', 'Un clic por respuesta. «Cumple» exige evidencia de <strong>ejecución</strong>: sin ella, o solo con documentos, cuenta como parcial.') +
-      '<details class="det mapa" open style="margin-top:0"><summary><h3>Mapa de calor</h3><span class="micro">Clic en una celda para filtrar</span></summary>' + mapaHTML() + '</details>' +
-      '<p class="atajos no-print"><span><kbd>1</kbd> Cumple</span><span><kbd>2</kbd> Parcial</span><span><kbd>3</kbd> No</span><span><kbd>4</kbd> No aplica</span><span><kbd>J</kbd><kbd>K</kbd> moverse</span><span><kbd>E</kbd> evidencia</span><button type="button" class="enlace micro" data-action="ayuda">Ver ayuda <kbd>?</kbd></button></p>' +
+      '<details class="det herramientas"><summary>Buscar y filtrar preguntas</summary>' +
       '<div class="filtros no-print" role="search" aria-label="Filtros de la guía">' +
       '<label class="sr" for="f-q">Buscar en las preguntas</label><input type="search" id="f-q" placeholder="Buscar pregunta, área o evidencia" autocomplete="off">' +
       '<button type="button" class="chip" data-action="chip" data-filtro="crit" aria-pressed="false">Críticas</button>' +
@@ -441,7 +441,10 @@
       '<label class="sr" for="f-area">Filtrar por área</label><select id="f-area"><option value="">Todas las áreas</option>' + areas + '</select>' +
       '<label class="sr" for="f-nivel">Filtrar por nivel</label><select id="f-nivel"><option value="">Todos los niveles</option>' + nvs + '</select>' +
       '<button type="button" class="enlace micro" data-action="limpiar-filtros">Limpiar</button><span class="micro" id="f-count" role="status"></span></div>' +
-      '<div id="lista-q"></div>' + navPie(3) + '</section>';
+      '</details><div id="recorrido" class="recorrido"></div><div id="lista-q"></div>' +
+      '<details class="det mapa" style="margin-top:0"><summary><h3>Mapa de calor</h3><span class="micro">Clic en una celda para filtrar</span></summary>' + mapaHTML() + '</details>' +
+      '<p class="atajos no-print"><span><kbd>1</kbd> Cumple</span><span><kbd>2</kbd> Parcial</span><span><kbd>3</kbd> No</span><span><kbd>4</kbd> No aplica</span><span><kbd>J</kbd><kbd>K</kbd> moverse</span><span><kbd>E</kbd> evidencia</span><button type="button" class="enlace micro" data-action="ayuda">Ver ayuda <kbd>?</kbd></button></p>' +
+      navPie(3) + '</section>';
   }
   function sincronizarFiltros() {
     var f = ui.filtro;
@@ -451,11 +454,19 @@
   }
   function pintarLista() {
     var cont = $('#lista-q'); if (!cont) return;
-    var res = calc(), html = '', total = 0;
+    var res = calc(), html = '';
+    var visibles = P.filter(function (q) { return pasa(q, res); });
+    var indice = visibles.findIndex(function (q) { return q.id === ui.actual; });
+    if (indice < 0) indice = 0;
+    if (ui.guiada && visibles.length) ui.actual = visibles[indice].id;
+    $('#recorrido').innerHTML = '<div><span class="micro">' + (ui.guiada && visibles.length ? 'Pregunta ' + (indice + 1) + ' de ' + visibles.length : visibles.length + ' preguntas') + '</span>' +
+      '<button type="button" class="enlace micro" data-action="modo-guia">' + (ui.guiada ? 'Ver lista completa' : 'Una por vez') + '</button></div>' +
+      (ui.guiada && visibles.length ? '<div><button class="chip" data-action="anterior-q"' + (indice === 0 ? ' disabled' : '') + '>Anterior</button>' +
+      (indice + 1 < visibles.length ? '<button class="chip" data-action="siguiente-q">Siguiente</button>' : '<button class="chip" data-action="ir" data-paso="4">Ver resultado</button>') + '</div>' : '');
+    var mostradas = ui.guiada ? visibles.slice(indice, indice + 1) : visibles;
     G.niveles.forEach(function (nv) {
-      var qs = P.filter(function (q) { return q.nivel === nv.n && pasa(q, res); });
+      var qs = mostradas.filter(function (q) { return q.nivel === nv.n; });
       if (!qs.length) return;
-      total += qs.length;
       html += '<section class="nivel" aria-labelledby="nv-' + nv.n + '"><div class="nivel-cab"><span class="nivel-n" aria-hidden="true">' + nv.n + '</span><h3 id="nv-' + nv.n + '">Nivel ' + nv.n + ' / ' + esc(nv.nombre) + '</h3>' +
         '<div class="nivel-score"><span class="micro" data-nv-txt="' + nv.n + '"></span><div class="barra-m" aria-hidden="true"><i data-nv-bar="' + nv.n + '"></i>' + (nv.n >= 2 ? '<u style="left:75%"></u>' : '') + '</div></div></div>' +
         qs.map(filaPregunta).join('') + '</section>';
@@ -463,7 +474,7 @@
     cont.innerHTML = html || '<p class="vacio">Ninguna pregunta coincide con los filtros.</p>';
     $$('.q', cont).forEach(function (e, i) { e.style.setProperty('--i', Math.min(i, 8)); });
     $$('details.q-det', cont).forEach(function (d) { if (ui.abiertos[d.getAttribute('data-det')]) d.open = true; });
-    var c = $('#f-count'); if (c) c.textContent = total + ' de ' + P.length + ' preguntas';
+    var c = $('#f-count'); if (c) c.textContent = visibles.length + ' de ' + P.length + ' preguntas';
     if (ui.actual && !$('#q-' + ui.actual, cont)) ui.actual = null;
     marcarActual(ui.scrollA); ui.scrollA = false;
     actualizarEstados(); actualizarNiveles();
@@ -536,14 +547,16 @@
     set('resumen-m', res.respondidas + '/' + res.total + ' · proyectado ' + proy);
     for (var n = 1; n <= 5; n++) {
       var d = res.detalle[n], row = $('[data-pn="' + n + '"]', pan);
-      contar($('[data-pnv="' + n + '"]', pan), d.score || 0, 2, 600);
+      var salida = $('[data-pnv="' + n + '"]', pan);
+      contar(salida, d.score || 0, 2, d.score === null ? 1 : 600);
+      if (d.score === null) { salida._tok++; salida.textContent = '—'; }
       $('.b i', row).style.width = Math.round((d.score || 0) * 100) + '%';
       row.classList.toggle('bajo', n >= 2 && !d.scoreOk);
     }
     var crit = 0, critOk = 0, evf = 0;
     P.forEach(function (q) {
       var ef = res.efectivos[q.id];
-      if (q.critica && !ef.na) { crit++; if (ef.valor === 1) critOk++; }
+      if (q.critica) { crit++; if (ef.valor === 1) critOk++; }
       if (ef.motivo && ef.motivo !== 'sin_responder') evf++;
     });
     set('crit', critOk + '/' + crit); set('evfalta', evf); set('sinr', res.sinResponder.length);
@@ -937,6 +950,13 @@
   }
   function repintarSnaps() { var c = $('#snaps'); if (c) { c.innerHTML = snapsHTML(); } }
   function mover(d) {
+    if (ui.guiada) {
+      var visibles = P.filter(function (q) { return pasa(q, calc()); });
+      if (!visibles.length) return;
+      var actual = visibles.findIndex(function (q) { return q.id === ui.actual; });
+      ui.actual = visibles[Math.max(0, Math.min(visibles.length - 1, actual + d))].id;
+      ui.scrollA = true; pintarLista(); return;
+    }
     var qs = $$('#lista-q .q'); if (!qs.length) return;
     var i = qs.map(function (q) { return q.getAttribute('data-id'); }).indexOf(ui.actual);
     i = i < 0 ? (d > 0 ? 0 : qs.length - 1) : Math.max(0, Math.min(qs.length - 1, i + d));
@@ -1018,6 +1038,9 @@
     var b = e.target.closest('[data-action]'); if (!b) return;
     var a = b.getAttribute('data-action');
     switch (a) {
+      case 'modo-guia': ui.guiada = !ui.guiada; pintarLista(); $('[data-action=modo-guia]').focus(); break;
+      case 'anterior-q': mover(-1); break;
+      case 'siguiente-q': mover(1); break;
       case 'ir': ir(parseInt(b.getAttribute('data-paso'), 10)); break;
       case 'panel': {
         var p = $('#panel'), ab = p.classList.toggle('abierto'); b.setAttribute('aria-expanded', ab ? 'true' : 'false'); break;
