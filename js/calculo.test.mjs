@@ -115,10 +115,11 @@ prueba('«no aplica» se excluye del denominador', () => {
   assert.equal(C.calcular(P, resp).nivel, 1);
 });
 
-prueba('«no aplica» en una crítica no la hace bloquear', () => {
+prueba('una crítica sin ejecución impide acreditar el nivel', () => {
   const resp = responder(hasta(2), 'cumple');
   resp['N2-5'] = ejec('na');
-  assert.equal(C.calcular(P, resp).nivel, 2);
+  assert.equal(C.calcular(P, resp).nivel, 1);
+  assert.equal(C.calcular(P, responder(hasta(5), 'na')).nivel, 0);
 });
 
 prueba('respuestas sugeridas con evidencia de ejecución: nivel 1 y nivel 2 en 0.69', () => {

@@ -56,12 +56,12 @@
     var puntos = aplicables.reduce(function (s, it) { return s + it.ef.valor; }, 0);
     var max = aplicables.length;
     var score = max ? puntos / max : null;
-    var criticas = aplicables.filter(function (it) { return it.q.critica; }).map(function (it) {
+    var criticas = del.filter(function (it) { return it.q.critica; }).map(function (it) {
       return { id: it.q.id, texto: it.q.texto, ok: it.ef.valor === 1, nominal: it.ef.nominal, motivo: it.ef.motivo };
     });
     var criticasOk = criticas.every(function (c) { return c.ok; });
     var exigeScore = n >= 2;
-    var scoreOk = !exigeScore || score === null || score >= UMBRAL - EPS;
+    var scoreOk = !exigeScore || (score !== null && score >= UMBRAL - EPS);
     var falta = exigeScore && score !== null && !scoreOk ? Math.max(0, UMBRAL * max - puntos) : 0;
     return {
       n: n, nombre: NOMBRES[n], puntos: puntos, max: max, score: redondear(score),
