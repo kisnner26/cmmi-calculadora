@@ -429,3 +429,10 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
 .gran-n .num{margin-top:34px}
 .peldano span{font-size:8.5px;letter-spacing:.04em;overflow-wrap:normal}
 @media (max-width:520px){.peldano span{writing-mode:vertical-rl;transform:rotate(180deg);align-self:flex-start}.peldano{padding:8px 6px}}
+
+.actividad{padding:clamp(18px,3vw,32px);border:1px solid var(--line2);border-top:3px solid var(--v3);background:var(--k2);margin-bottom:32px}
+.actividad-cab,.actividad li{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.actividad h3{font:400 clamp(26px,4vw,42px)/1 var(--display);margin:0}
+.actividad ol{list-style:none;margin:16px 0 0;padding:0}
+.actividad li{padding:10px 0;border-top:1px solid var(--line)}
+.actividad li span{color:var(--mute);font:12px var(--mono)}

@@ -227,8 +227,8 @@
     var hi = '<dl class="defs"><dt>Reglas de formato verificadas</dt><dd style="text-align:right;max-width:60ch;font-family:var(--body);font-size:14px">' + esc(h.reglas_formato) + '</dd><dt>Revisión previa</dt><dd style="font-family:var(--body);font-size:14px">' + esc(h.revision_previa) + '</dd></dl>';
 
     return '<section class="paso" aria-labelledby="titulo-paso">' +
-      cab(2, 'Lo que dicen', 'los datos.', 'Métricas reales y anonimizadas del repositorio, ClickUp y Hilo, generadas el <strong>' + esc(E.generado) + '</strong>. Sirven para responder con hechos, no con impresiones.') +
-      '<p class="micro" style="margin-bottom:8px">Fuente / ' + esc(E.fuente) + '</p>' +
+      cab(2, 'Evidencias del', 'proyecto', 'Consulta las últimas ejecuciones de integración y contrasta tus respuestas con las evidencias del sprint.') +
+      '<actividad-ci></actividad-ci><h3 class="rotulo">Corte del sprint · ' + esc(E.generado) + '</h3>' +
       bloque('Fuente / GitHub', 'Pull requests', pr, [['Repositorio', REPO], ['PR fusionados', REPO + '/pulls?q=is%3Apr+is%3Amerged'], ['Con testing-ok', REPO + '/pulls?q=is%3Apr+label%3Atesting-ok']]) +
       bloque('Fuente / GitHub Actions', 'CI y despliegue', ci, [['Flujo de CI', REPO + '/actions/workflows/ci.yml']]) +
       bloque('Fuente / Reglas del repositorio', 'Regla de main', regla, [['Reglas activas', REPO + '/rules'], ['Releases', REPO + '/releases']]) +
