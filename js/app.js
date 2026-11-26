@@ -685,8 +685,8 @@
       var d = datoDe(q), r = state.respuestas[q.id] || {};
       if (d && typeof d.valor === 'object') d = null;
       if (ef.valor === 1) {
-        var ev = [r.texto && r.texto.trim(), r.enlace && r.enlace.trim()].filter(Boolean).join(' ');
-        fort.push({ key: 'f:' + q.id, nivel: q.nivel, critica: q.critica, texto: q.id + ' / ' + G.areas[q.area] + '. ' + q.observable + (ev ? ' Evidencia: ' + ev : '') + (d ? ' Dato real: ' + d.label + ' ' + d.texto + '.' : '') });
+        var ev = [r.texto && r.texto.trim(), r.enlace && r.enlace.trim()].filter(Boolean).join(' · ');
+        fort.push({ key: 'f:' + q.id, nivel: q.nivel, critica: q.critica, texto: q.id + ' / ' + G.areas[q.area] + '. ' + q.observable + (ev ? ' Evidencia: ' + ev : '') + (d && !(ev && ev.indexOf(d.texto) !== -1) ? ' Dato real: ' + d.label + ' ' + d.texto + '.' : '') });
       } else {
         var p = prioridad(q, sig), est = estadoTxt(ef);
         br.push({ key: 'b:' + q.id, prio: p, nivel: q.nivel, texto: q.id + ' / ' + G.areas[q.area] + '. Pendiente: ' + q.observable + ' Estado: ' + est + '.' + (d ? ' Dato real: ' + d.label + ' ' + d.texto + '.' : '') });
