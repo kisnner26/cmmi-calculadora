@@ -1,0 +1,27 @@
+{
+ "generado": "2026-11-26T23:38:18.886Z",
+ "fuente": "ClickUp, lista del sprint. Solo agregados: sin nombres de personas ni títulos de tareas.",
+ "tareas": 263,
+ "por_estado": {
+  "Open": 25,
+  "in review": 58,
+  "completed": 129,
+  "in progress": 16,
+  "blocked": 14,
+  "Closed": 2,
+  "pending": 19
+ },
+ "por_equipo": {
+  "integración": 126,
+  "testing": 61,
+  "cierre": 7,
+  "documentación": 24,
+  "desarrollo": 46
+ },
+ "automaticas_bot": 157,
+ "con_fecha_limite_pct": 99.6,
+ "con_dependencias": 100,
+ "completadas_pct": 49,
+ "bloqueadas": 14,
+ "vencidas_abiertas": 110
+}
