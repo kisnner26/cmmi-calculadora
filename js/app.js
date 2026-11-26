@@ -11,8 +11,8 @@
   P.forEach(function (q) { POR_ID[q.id] = q; });
 
   var PASOS = [
-    { n: 1, corto: 'Proceso' }, { n: 2, corto: 'Evidencias' }, { n: 3, corto: 'Guía' },
-    { n: 4, corto: 'Resultado' }, { n: 5, corto: 'Brechas' }, { n: 6, corto: 'Informe' }
+    { n: 1, corto: 'Proceso' }, { n: 2, corto: 'Evidencias' }, { n: 3, corto: 'Autoevaluación' },
+    { n: 4, corto: 'Resultado' }, { n: 5, corto: 'Plan de mejora' }, { n: 6, corto: 'Informe' }
   ];
 
   /* ---------- utilidades ---------- */
@@ -146,7 +146,7 @@
   }
   function cab(n, l1, l2, lede) {
     var t = (l1 + ' ' + l2).replace(/\.$/, '').split(' ');
-    var pal = t.map(function (w, k) { return '<span><i style="animation-delay:' + (k * 70) + 'ms">' + esc(w) + '</i></span>'; }).join(' ');
+    var pal = t.map(function (w, k) { return '<span><i style="animation-delay:' + (k * 22) + 'ms">' + esc(w) + '</i></span>'; }).join(' ');
     return '<header class="cab"><div class="cab-num" aria-hidden="true">' + ('0' + n) + '</div><p class="micro">Paso ' + n + ' de 6 · ' + esc(PASOS[n - 1].corto) + '</p>' +
       '<h2 class="titulo" id="titulo-paso" tabindex="-1">' + pal + '</h2><span class="regla"></span><p class="lede">' + lede + '</p></header>';
   }
@@ -852,7 +852,11 @@
   /* ---------- navegación y render ---------- */
   var VISTAS = { 1: vistaProceso, 2: vistaEvidencias, 3: vistaGuia, 4: vistaResultado, 5: vistaListas, 6: vistaExportar };
   function renderNav() {
-    $('#pasos-nav').innerHTML = PASOS.map(function (p) {
+    var fase = Math.floor((state.paso - 1) / 2);
+    $('#fases-nav').innerHTML = ['Preparar', 'Evaluar', 'Presentar'].map(function (nombre, i) {
+      return '<li><button type="button" data-action="ir" data-paso="' + (i * 2 + 1) + '" aria-current="' + (fase === i ? 'true' : 'false') + '">' + nombre + '</button></li>';
+    }).join('');
+    $('#pasos-nav').innerHTML = PASOS.slice(fase * 2, fase * 2 + 2).map(function (p) {
       return '<li><button type="button" data-action="ir" data-paso="' + p.n + '"' + (p.n === state.paso ? ' aria-current="step"' : '') + '><span>' + ('0' + p.n) + '</span>' + p.corto + '</button></li>';
     }).join('');
   }
@@ -874,12 +878,6 @@
     postRender();
     if (foco) { window.scrollTo(0, 0); var t = $('#titulo-paso'); if (t) t.focus({ preventScroll: true }); }
   }
-  function transicion(fn) {
-    if (REDUCE) { fn(); return; }
-    var t = $('#telon'); t.classList.remove('activo'); void t.offsetWidth; t.classList.add('activo');
-    setTimeout(fn, 290);
-    setTimeout(function () { t.classList.remove('activo'); }, 620);
-  }
   function ir(n) {
     n = Math.max(1, Math.min(6, n));
     if (n === state.paso) return;
@@ -887,11 +885,11 @@
     var h = '#paso-' + n;
     if (location.hash !== h) history.pushState(null, '', h);
     document.title = 'Paso ' + n + ' · Autoevaluación CMMI';
-    transicion(function () { render(true); });
+    render(true);
   }
   window.addEventListener('popstate', function () {
     var m = /paso-(\d)/.exec(location.hash);
-    if (m && +m[1] !== state.paso) { state.paso = +m[1]; transicion(function () { render(true); }); }
+    if (m && +m[1] !== state.paso) { state.paso = +m[1]; render(true); }
   });
   window.addEventListener('beforeprint', function () { $('#informe').innerHTML = informeHTML(); });
 

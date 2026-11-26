@@ -436,3 +436,22 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
 .actividad ol{list-style:none;margin:16px 0 0;padding:0}
 .actividad li{padding:10px 0;border-top:1px solid var(--line)}
 .actividad li span{color:var(--mute);font:12px var(--mono)}
+
+.pasos{display:grid;gap:5px;padding:4px 0}
+#fases-nav{display:flex;gap:3px;border-bottom:1px solid var(--line)}
+#fases-nav button{font:600 14px var(--body);text-transform:none;letter-spacing:0;padding:8px 16px}
+#fases-nav button[aria-current=true]{color:white;background:var(--v2);border-radius:6px 6px 0 0}
+#pasos-nav button{padding:7px 12px}
+.paso{animation-duration:.28s}
+.titulo span>i{animation-duration:.38s}
+.fila-in{animation-duration:.24s;animation-delay:calc(var(--i,0)*12ms)}
+.regla{animation-duration:.32s;animation-delay:0s}
+@media(max-width:899px){
+  .barra-in{gap:5px;padding-block:6px}
+  .marca{flex-direction:row;align-items:center;gap:8px}
+  .marca-nombre{font-size:19px}
+  .pasos{margin:0;padding:0}
+  #fases-nav li{flex:1}
+  #fases-nav button{width:100%}
+  .filtros{position:static}
+}
