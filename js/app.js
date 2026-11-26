@@ -228,7 +228,7 @@
 
     return '<section class="paso" aria-labelledby="titulo-paso">' +
       cab(2, 'Evidencias del', 'proyecto', 'Consulta las últimas ejecuciones de integración y contrasta tus respuestas con las evidencias del sprint.') +
-      '<actividad-ci></actividad-ci><h3 class="rotulo">Corte del sprint · ' + esc(E.generado) + '</h3>' +
+      '<actividad-ci></actividad-ci><estado-clickup></estado-clickup><h3 class="rotulo">Corte del sprint · ' + esc(E.generado) + '</h3>' +
       bloque('Fuente / GitHub', 'Pull requests', pr, [['Repositorio', REPO], ['PR fusionados', REPO + '/pulls?q=is%3Apr+is%3Amerged'], ['Con testing-ok', REPO + '/pulls?q=is%3Apr+label%3Atesting-ok']]) +
       bloque('Fuente / GitHub Actions', 'CI y despliegue', ci, [['Flujo de CI', REPO + '/actions/workflows/ci.yml']]) +
       bloque('Fuente / Reglas del repositorio', 'Regla de main', regla, [['Reglas activas', REPO + '/rules'], ['Releases', REPO + '/releases']]) +
