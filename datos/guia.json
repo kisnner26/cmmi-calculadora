@@ -1,0 +1,67 @@
+{
+ "titulo": "Guía de autoevaluación CMMI: integración y gestión de configuración",
+ "proyecto": "Sistema integrado de evaluaciones (UAM), sprint 03",
+ "proceso": {
+  "nombre": "Integración y gestión de configuración",
+  "alcance": "Desde que un PR se abre hasta que su cambio está en main y desplegado: convención de ramas y títulos, revisión, CI, verificación de testing, fusión, custodia de migraciones, despliegue y traspaso entre roles.",
+  "fuera": "Diseño de requisitos, implementación de funcionalidades y pruebas manuales, salvo en lo que condiciona la integración."
+ },
+ "contexto": {
+  "enfoque": "Proceso Unificado (UP) iterativo por sprints semanales, con rotación de roles entre grupos (Desarrollo, Integración, Documentación, Testing, Scrum Master).",
+  "requisitos": "Contrato docs/api/openapi.yaml (31 operaciones) y casos de uso en docs/casos-de-uso.",
+  "uml": "Diagrama ER (docs/diagramas/modelo-er) y diagramas de arquitectura.",
+  "pruebas": "CI con backend-build y frontend-build, etiqueta testing-ok de Testing, colecciones Postman y evidencias en docs/evidencias.",
+  "gestion": "ClickUp con tareas por rol, fechas límite y bot que reasigna; GitHub con reglas de protección en main."
+ },
+ "niveles": [
+  {"n":1,"nombre":"Inicial","idea":"El proceso ocurre y produce resultados, aunque dependa de personas concretas."},
+  {"n":2,"nombre":"Gestionado","idea":"El proceso se planifica, se ejecuta según reglas acordadas y se controla dentro del proyecto."},
+  {"n":3,"nombre":"Definido","idea":"Existe un proceso estándar documentado que todos aplican igual, con activos reutilizables."},
+  {"n":4,"nombre":"Gestionado cuantitativamente","idea":"Hay objetivos numéricos y se decide con datos y su variación."},
+  {"n":5,"nombre":"En optimización","idea":"Se analizan causas raíz y se mejoran el proceso y sus herramientas de forma continua y medida."}
+ ],
+ "areas": {
+  "CM":"Gestión de configuración",
+  "PI":"Integración del producto",
+  "PQA":"Aseguramiento de calidad del proceso",
+  "VV":"Verificación y validación",
+  "MC":"Monitoreo y control",
+  "PAD":"Definición y activos del proceso",
+  "MPM":"Gestión del rendimiento y la medición",
+  "CAR":"Análisis causal y resolución"
+ },
+ "reglas_calculo": {
+  "respuestas": {"cumple":1,"parcial":0.5,"no":0,"na":null},
+  "evidencia": "Una respuesta «Cumple» solo cuenta si tiene evidencia. Si toda la evidencia es de tipo documento (el proceso está escrito pero no hay prueba de que se ejecute), la pregunta vale como máximo «Parcial».",
+  "nivel": "Se alcanza el nivel N si todas las preguntas críticas de los niveles 2 a N están en «Cumple» con evidencia de ejecución y, en cada uno de esos niveles, la puntuación es al menos el 75 %. El nivel 1 se alcanza si sus preguntas están en «Cumple». No se asigna un nivel por tener documentos o herramientas.",
+  "umbral": 0.75
+ },
+ "preguntas": [
+  {"id":"N1-1","nivel":1,"area":"PI","critica":true,"texto":"¿Los cambios del equipo se integran en una rama principal común y el sistema se construye a partir de ella?","observable":"Hay PR fusionados en main y main compila.","evidencia_esperada":"Historial de PR fusionados y ejecuciones de CI sobre main.","tipo":"ejecucion","sugerencia":"cumple","dato":"github.prs_fusionados","enlace":"https://github.com/Nell16/sistema-evaluaciones/pulls?q=is%3Apr+is%3Amerged"},
+  {"id":"N1-2","nivel":1,"area":"CM","critica":true,"texto":"¿Todo el código del producto vive en un único repositorio versionado?","observable":"Un repositorio con historial de cambios para backend, frontend, base de datos y documentación.","evidencia_esperada":"Estructura del repositorio.","tipo":"ejecucion","sugerencia":"cumple","dato":null,"enlace":"https://github.com/Nell16/sistema-evaluaciones"},
+
+  {"id":"N2-1","nivel":2,"area":"CM","critica":true,"texto":"¿Todo cambio a main entra por un PR revisado y aprobado, y nunca por push directo?","observable":"La regla de main bloquea el push directo, exige aprobación y casi todos los PR fusionados tienen aprobación de alguien distinto al autor.","evidencia_esperada":"Regla de protección activa sin excepciones y porcentaje de PR fusionados con aprobación.","tipo":"ejecucion","sugerencia":"cumple","dato":"github.fusionados_con_aprobacion_pct","enlace":"https://github.com/Nell16/sistema-evaluaciones/rules"},
+  {"id":"N2-2","nivel":2,"area":"CM","critica":true,"texto":"¿Ramas y títulos de PR siguen una convención que se comprueba automáticamente?","observable":"El job «reglas» rechaza PR con rama o título fuera de formato.","evidencia_esperada":"Job de CI y porcentaje de PR fusionados conformes.","tipo":"ejecucion","sugerencia":"cumple","dato":"github.titulo_conforme_pct","enlace":"https://github.com/Nell16/sistema-evaluaciones/blob/main/.github/workflows/ci.yml"},
+  {"id":"N2-3","nivel":2,"area":"PI","critica":true,"texto":"¿Un PR solo se integra con compilación y pruebas automáticas en verde y la rama al día con main?","observable":"El check ci-ok es obligatorio y la regla exige rama actualizada.","evidencia_esperada":"Checks requeridos de la regla y tasa de éxito del CI en main.","tipo":"ejecucion","sugerencia":"cumple","dato":"github.ci_main_exito_pct","enlace":"https://github.com/Nell16/sistema-evaluaciones/actions/workflows/ci.yml"},
+  {"id":"N2-4","nivel":2,"area":"CM","critica":true,"texto":"¿Los cambios de base de datos se controlan con migraciones de versión única y ordenada, revisadas antes de integrar?","observable":"Las migraciones de main tienen versiones únicas y crecientes, y en revisión se detectan y corrigen choques.","evidencia_esperada":"Lista de migraciones de main y comentarios de custodia en PR.","tipo":"ejecucion","sugerencia":"cumple","dato":"github.migraciones_versiones_unicas","enlace":"https://github.com/Nell16/sistema-evaluaciones/tree/main/database/migrations"},
+  {"id":"N2-5","nivel":2,"area":"MC","critica":true,"texto":"¿Cada tarea de integración tiene responsable, fecha límite y seguimiento visible?","observable":"Las tareas del sprint tienen fecha y responsable, y el bot reasigna las que no se toman a tiempo.","evidencia_esperada":"Tareas de ClickUp con fecha y comentarios de seguimiento.","tipo":"ejecucion","sugerencia":"cumple","dato":"clickup.con_fecha_limite_pct","enlace":"https://app.clickup.com"},
+  {"id":"N2-6","nivel":2,"area":"PQA","critica":false,"texto":"¿El código funcional se verifica de forma independiente antes de integrarlo?","observable":"Los PR de GEN y BFA llegan a main con testing-ok puesto por alguien que no escribió el cambio.","evidencia_esperada":"Porcentaje de PR GEN/BFA fusionados con la etiqueta testing-ok.","tipo":"ejecucion","sugerencia":"parcial","dato":"github.gen_bfa_con_testing_ok_pct","enlace":"https://github.com/Nell16/sistema-evaluaciones/pulls?q=is%3Apr+label%3Atesting-ok"},
+  {"id":"N2-7","nivel":2,"area":"CM","critica":false,"texto":"¿Se publican versiones identificables de lo integrado al cierre de cada iteración?","observable":"Hay una etiqueta o release por semana, como pide el procedimiento.","evidencia_esperada":"Releases del repositorio.","tipo":"ejecucion","sugerencia":"no","dato":"github.releases","enlace":"https://github.com/Nell16/sistema-evaluaciones/releases"},
+  {"id":"N2-8","nivel":2,"area":"MC","critica":false,"texto":"¿Los PR respetan el tamaño acordado para poder revisarse a fondo?","observable":"Los PR fusionados no superan las 400 líneas, y nunca las 700.","evidencia_esperada":"Porcentaje de PR fusionados por encima de 400 y de 700 líneas.","tipo":"ejecucion","sugerencia":"no","dato":"github.fusionados_mas_400_lineas_pct","enlace":null},
+
+  {"id":"N3-1","nivel":3,"area":"PAD","critica":true,"texto":"¿El proceso de integración está documentado como estándar y todos los equipos lo aplican igual?","observable":"Existe un flujo escrito y los PR de todos los equipos usan la misma plantilla y convención.","evidencia_esperada":"Documentos de docs/equipos y conformidad de la plantilla en PR de distintos equipos.","tipo":"ejecucion","sugerencia":"cumple","dato":"github.docs_proceso","enlace":"https://github.com/Nell16/sistema-evaluaciones/tree/main/docs/equipos"},
+  {"id":"N3-2","nivel":3,"area":"VV","critica":true,"texto":"¿Hay una Definición de Hecho que se verifica en cada PR antes de fusionar?","observable":"Cada PR fusionado cumple los criterios de la Definición de Hecho, incluida la verificación de Testing.","evidencia_esperada":"Definición de Hecho en docs/equipos/FLUJO.md y su cumplimiento en PR fusionados.","tipo":"ejecucion","sugerencia":"parcial","dato":"github.gen_bfa_con_testing_ok_pct","enlace":"https://github.com/Nell16/sistema-evaluaciones/blob/main/docs/equipos/FLUJO.md"},
+  {"id":"N3-3","nivel":3,"area":"PAD","critica":false,"texto":"¿Los traspasos entre roles se hacen con un formato fijo que recoge estado, riesgos y pendientes?","observable":"Al rotar el rol queda un traspaso con el formato acordado.","evidencia_esperada":"Formato TRASPASO.md y traspasos registrados.","tipo":"ejecucion","sugerencia":"parcial","dato":null,"enlace":"https://github.com/Nell16/sistema-evaluaciones/blob/main/docs/equipos/traspaso-semanal.md"},
+  {"id":"N3-4","nivel":3,"area":"MC","critica":true,"texto":"¿Cada tarea tiene un único PR vigente, sin trabajos duplicados en paralelo?","observable":"No hay dos PR abiertos para la misma tarea.","evidencia_esperada":"Número de tareas con más de un PR abierto.","tipo":"ejecucion","sugerencia":"no","dato":"github.tareas_con_pr_duplicado_abierto","enlace":"https://github.com/Nell16/sistema-evaluaciones/pulls"},
+  {"id":"N3-5","nivel":3,"area":"PQA","critica":false,"texto":"¿Las decisiones de integración se registran con su justificación?","observable":"Las decisiones de orden de fusión, excepciones y migraciones quedan escritas en el PR o en docs/evidencias/decisiones.","evidencia_esperada":"Comentarios de decisión en PR y carpeta de decisiones.","tipo":"ejecucion","sugerencia":"cumple","dato":null,"enlace":"https://github.com/Nell16/sistema-evaluaciones/tree/main/docs/evidencias/decisiones"},
+  {"id":"N3-6","nivel":3,"area":"PAD","critica":false,"texto":"¿Lo aprendido en una iteración se convierte en reglas o herramientas que se reutilizan?","observable":"Los errores repetidos pasan a validarse en el CI o en herramientas de apoyo.","evidencia_esperada":"Validaciones del job «reglas» (migraciones, archivos) y revisión previa de formato con Hilo.","tipo":"ejecucion","sugerencia":"parcial","dato":null,"enlace":"https://github.com/Nell16/sistema-evaluaciones/blob/main/.github/workflows/ci.yml"},
+
+  {"id":"N4-1","nivel":4,"area":"MPM","critica":true,"texto":"¿El equipo fijó objetivos numéricos para el proceso y los mide en cada iteración?","observable":"Existen metas escritas, por ejemplo horas hasta la primera revisión o tasa de CI en verde, y se reportan.","evidencia_esperada":"Metas acordadas y su seguimiento por sprint.","tipo":"ejecucion","sugerencia":"no","dato":"github.horas_mediana_primera_revision","enlace":null},
+  {"id":"N4-2","nivel":4,"area":"MPM","critica":true,"texto":"¿Se usan umbrales o la variación de esas medidas para tomar decisiones?","observable":"Cuando una medida sale de su rango se actúa, y queda registrado.","evidencia_esperada":"Registro de decisiones basadas en medidas.","tipo":"ejecucion","sugerencia":"no","dato":null,"enlace":null},
+  {"id":"N4-3","nivel":4,"area":"MC","critica":false,"texto":"¿Se mide el retrabajo (PR cerrados sin fusionar, cambios pedidos) y se actúa sobre él?","observable":"Hay un indicador de retrabajo y acciones derivadas.","evidencia_esperada":"Indicador de PR cerrados sin fusión y cambios pedidos por sprint.","tipo":"ejecucion","sugerencia":"no","dato":"github.prs_cerrados_sin_fusion","enlace":null},
+
+  {"id":"N5-1","nivel":5,"area":"CAR","critica":true,"texto":"¿Se analizan las causas raíz de los fallos recurrentes y se previenen?","observable":"Ante fallos repetidos (CI rojo por formato, choques de migraciones, tests sin autenticación) hay un análisis de causa y una medida preventiva.","evidencia_esperada":"Análisis de causa raíz y cambios preventivos con fecha.","tipo":"ejecucion","sugerencia":"parcial","dato":null,"enlace":null},
+  {"id":"N5-2","nivel":5,"area":"CAR","critica":true,"texto":"¿Las mejoras del proceso se prueban y se evalúa su impacto con datos?","observable":"Una mejora se aplica de forma controlada y se compara el antes y el después.","evidencia_esperada":"Piloto de mejora con medición antes y después.","tipo":"ejecucion","sugerencia":"no","dato":null,"enlace":null},
+  {"id":"N5-3","nivel":5,"area":"MPM","critica":false,"texto":"¿La automatización (bot de ClickUp, CI) se ajusta según resultados medidos?","observable":"Las reglas del bot o del CI cambian a partir de datos, por ejemplo ventanas de tiempo que nadie cumple.","evidencia_esperada":"Historial de cambios de la automatización con su motivo medido.","tipo":"ejecucion","sugerencia":"no","dato":"clickup.muestra_comentarios","enlace":null}
+ ]
+}

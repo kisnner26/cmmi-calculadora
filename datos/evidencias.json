@@ -1,0 +1,121 @@
+{
+ "generado": "2026-11-26",
+ "fuente": "GitHub Nell16/sistema-evaluaciones (público), ClickUp lista Sprint 03, perfil de Hilo. Sin nombres de personas.",
+ "proceso": "Integración y gestión de configuración",
+ "github": {
+  "prs_total": 169,
+  "prs_fusionados": 71,
+  "prs_abiertos": 54,
+  "prs_cerrados_sin_fusion": 44,
+  "titulo_conforme_pct": 97.2,
+  "rama_conforme_pct": 97.2,
+  "fusionados_con_aprobacion_pct": 97.2,
+  "horas_mediana_primera_revision": 3.1,
+  "horas_p75_primera_revision": 6.1,
+  "prs_con_cambios_pedidos": 23,
+  "gen_bfa_fusionados": 35,
+  "gen_bfa_con_testing_ok_pct": 51.4,
+  "fusionados_mas_400_lineas_pct": 35.2,
+  "fusionados_mas_700_lineas_pct": 23.9,
+  "tareas_con_pr_duplicado_abierto": 14,
+  "ci_main_exito_pct": 96.0,
+  "ci_main_ejecuciones": 50,
+  "despliegue_main_exito_pct": 100.0,
+  "despliegue_ejecuciones": 50,
+  "releases": [
+   "v0.1.0"
+  ],
+  "metodos_fusion": {
+   "squash": true,
+   "merge": false,
+   "rebase": false
+  },
+  "regla_main": {
+   "activa": true,
+   "bypass": 0,
+   "reglas": [
+    "deletion",
+    "non_fast_forward",
+    "pull_request",
+    "required_status_checks"
+   ],
+   "revision_codeowners": true,
+   "aprobaciones_requeridas": 1,
+   "descartar_aprobaciones_obsoletas": true,
+   "conversaciones_resueltas": true,
+   "checks_requeridos": [
+    "ci-ok"
+   ],
+   "rama_al_dia": true
+  },
+  "ci_jobs": [
+   "reglas (rama, título, archivos permitidos, migraciones)",
+   "backend-build (compila, pruebas, capas y migraciones con PostgreSQL)",
+   "frontend-build",
+   "testing-ok (etiqueta obligatoria en GEN/BFA)",
+   "ci-ok (agregador)"
+  ],
+  "migraciones_main": [
+   "V202611040249__comun_catalogo_versionado.sql",
+   "V202611111300__comun_bloquear_estado_inicial_invalido.sql",
+   "V202611170600__comun_agregar_factor_subprueba.sql",
+   "V202611240156__comun_cuenta_y_sesion.sql",
+   "V202611240800__comun_motor_evaluacion.sql",
+   "V202611240830__comun_sujeto_periodo.sql",
+   "V202611251100__comun_recuperacion_cuenta.sql",
+   "V202611251130__comun_cuenta_sujeto_asignado.sql",
+   "V202611251204__comun_evento_auditoria.sql",
+   "V202611251400__comun_resultado_pendiente.sql",
+   "V202611251500__comun_configuracion_opciones_esperadas.sql"
+  ],
+  "migraciones_versiones_unicas": true,
+  "migraciones_crecientes": true,
+  "colisiones_detectadas_en_revision": [
+   "versión 1400 duplicada entre dos PR",
+   "versión 1021 anterior a la última de main",
+   "migración de claves duplicada en dos PR"
+  ],
+  "docs_proceso": [
+   "docs/equipos/CONFIGURACION-GITHUB.md",
+   "docs/equipos/FLUJO.md",
+   "docs/equipos/ROTACION.md",
+   "docs/equipos/TRASPASO.md",
+   "docs/equipos/traspaso-semanal.md"
+  ]
+ },
+ "clickup": {
+  "tareas_sprint03": 260,
+  "por_estado": {
+   "Open": 24,
+   "in review": 60,
+   "completed": 125,
+   "in progress": 16,
+   "blocked": 14,
+   "Closed": 2,
+   "pending": 19
+  },
+  "por_equipo": {
+   "integración": 123,
+   "testing": 61,
+   "cierre": 7,
+   "documentación": 24,
+   "desarrollo": 46
+  },
+  "tareas_automaticas_bot": 154,
+  "con_fecha_limite_pct": 99.6,
+  "con_dependencias": 100,
+  "muestra_comentarios": {
+   "muestra": 70,
+   "con_comentarios": 63,
+   "enlace_github": 36,
+   "prorroga": 4,
+   "bot": 341,
+   "reasignada": 20,
+   "bloqueo": 11
+  }
+ },
+ "hilo": {
+  "reglas_formato": "patrón de rama, título [CÓDIGO] descripción, primera línea «Tarea ClickUp: CÓDIGO · CU-id», secciones obligatorias, límite 400/700 líneas, archivos prohibidos (.env), .md solo en docs/",
+  "revision_previa": "preflight de formato de PR antes de pedir revisión"
+ }
+}
