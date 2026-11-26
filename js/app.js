@@ -604,17 +604,39 @@
   }
   var CORTOS = ['', 'Inicial', 'Gestionado', 'Definido', 'Cuantitativo', 'Optimización'];
   var AVISO = 'Este resultado no asigna un nivel por tener documentos o herramientas. Un procedimiento escrito, un repositorio o un tablero cuentan solo si hay evidencia de que se ejecutan: PR reales, ejecuciones de CI, tareas con seguimiento.';
+  function perfilCualitativo(res) {
+    var grupos = [
+      { nombre: 'Práctica demostrada', ids: [] },
+      { nombre: 'Parcial o sin respaldo suficiente', ids: [] },
+      { nombre: 'Práctica ausente', ids: [] },
+      { nombre: 'No aplica', ids: [] },
+      { nombre: 'Por evaluar', ids: [] }
+    ];
+    P.forEach(function (q) {
+      var ef = res.efectivos[q.id];
+      var grupo = ef.na ? 3 : ef.nominal === null ? 4 : ef.valor === 1 ? 0 : ef.valor === 0.5 ? 1 : 2;
+      grupos[grupo].ids.push(q.id);
+    });
+    return '<section class="perfil"><h3 class="rotulo">Perfil de prácticas</h3><dl>' + grupos.map(function (g) {
+      var enlaces = g.ids.map(function (id) {
+        return '<button type="button" class="chip" data-action="ir-pregunta" data-id="' + id + '">' + id + '</button>';
+      }).join(' ');
+      return '<div><dt>' + g.nombre + '</dt><dd>' + g.ids.length + '</dd>' +
+        (enlaces ? '<details><summary>Revisar preguntas</summary>' + enlaces + '</details>' : '') + '</div>';
+    }).join('') + '</dl></section>';
+  }
+
   function vistaResultado() {
     var res = calc(), proy = proyectado(), cm = camino();
     var pasos = '';
     for (var i = 1; i <= 5; i++) pasos += '<div class="peldano" style="--k:' + (i - 1) + '"' + (i <= res.nivel ? ' data-on="1"' : '') + '><b>' + i + '</b><span>' + esc(CORTOS[i]) + '</span></div>';
     var filasN = [1, 2, 3, 4, 5].map(function (n) {
       var d = res.detalle[n];
-      return '<div class="punt' + (n > res.nivel && d.score !== null && n === res.nivel + 1 ? ' mal' : '') + '"><span class="t">Nivel ' + n + ' / ' + esc(d.nombre) + '<small>' + d.criticas.filter(function (c) { return c.ok; }).length + ' de ' + d.criticas.length + ' críticas en cumple con ejecución · ' + d.max + ' preguntas' + (n === 1 ? ' · se evalúan las críticas' : '') + '</small></span><output data-count="' + (d.score || 0) + '" data-dec="2">' + num2(d.score) + '</output><div class="barra-m" aria-hidden="true"><i style="width:' + Math.round((d.score || 0) * 100) + '%"></i>' + (n >= 2 ? '<u style="left:75%"></u>' : '') + '</div></div>';
+      return '<div class="punt' + (n > res.nivel && d.score !== null && n === res.nivel + 1 ? ' mal' : '') + '"><span class="t">Nivel ' + n + ' / ' + esc(d.nombre) + '<small>' + d.criticas.filter(function (c) { return c.ok; }).length + ' de ' + d.criticas.length + ' críticas en cumple con ejecución · ' + d.max + ' preguntas' + (n === 1 ? ' · se evalúan las críticas' : '') + '</small></span><output' + (d.score === null ? '' : ' data-count="' + d.score + '" data-dec="2"') + '>' + num2(d.score) + '</output><div class="barra-m" aria-hidden="true"><i style="width:' + Math.round((d.score || 0) * 100) + '%"></i>' + (n >= 2 ? '<u style="left:75%"></u>' : '') + '</div></div>';
     }).join('');
     var filasA = Object.keys(res.porArea).map(function (a) {
       var d = res.porArea[a];
-      return '<div class="punt"><span class="t">' + esc(a) + ' / ' + esc(G.areas[a]) + '<small>' + d.preguntas + ' preguntas · ' + num(d.puntos) + ' de ' + d.max + ' puntos</small></span><output data-count="' + (d.score || 0) + '" data-dec="2">' + num2(d.score) + '</output><div class="barra-m" aria-hidden="true"><i style="width:' + Math.round((d.score || 0) * 100) + '%"></i></div></div>';
+      return '<div class="punt"><span class="t">' + esc(a) + ' / ' + esc(G.areas[a]) + '<small>' + d.preguntas + ' preguntas · ' + num(d.puntos) + ' de ' + d.max + ' puntos</small></span><output' + (d.score === null ? '' : ' data-count="' + d.score + '" data-dec="2"') + '>' + num2(d.score) + '</output><div class="barra-m" aria-hidden="true"><i style="width:' + Math.round((d.score || 0) * 100) + '%"></i></div></div>';
     }).join('');
     var j = justificacion(res);
     var prov = res.sinResponder.length ? '<p class="aviso" style="margin:0 0 24px"><span class="micro">Resultado provisional</span>Quedan ' + res.sinResponder.length + ' preguntas sin responder; cuentan como «no» hasta que las respondas.</p>' : '';
@@ -634,6 +656,7 @@
       cab(4, 'Tu nivel', 'CMMI.', 'Calculado solo con tus respuestas y evidencias. Los niveles son acumulativos: sin el 2 no hay 3.') + prov +
       '<div class="resultado"><div class="panel-v gran-n"><span class="micro">Nivel alcanzado</span><span class="num' + (res.nivel === 0 ? ' cero' : '') + '" aria-hidden="true" data-count="' + res.nivel + '">' + res.nivel + '</span><h3>' + esc(res.nombre) + '</h3><p>' + esc(res.nivel ? G.niveles[res.nivel - 1].idea : 'Todavía no se cumple lo básico: las preguntas críticas del nivel 1 no tienen evidencia.') + '</p><p class="micro">Proyectado: nivel <b>' + proy + '</b> con la evidencia completa de lo marcado como cumple.</p><p class="sr">Nivel ' + res.nivel + ' de 5, ' + esc(res.nombre) + '.</p></div>' +
       '<div class="panel-v"><span class="micro" style="display:block;margin-bottom:14px">Escalera de madurez</span><div class="escalera" role="img" aria-label="Escalera de 5 peldaños, ' + res.nivel + ' logrados">' + pasos + '</div></div></div>' +
+      perfilCualitativo(res) +
       '<h3 class="rotulo">' + (res.bloqueo ? 'Camino al nivel ' + res.bloqueo.siguiente : 'Camino') + '</h3>' + camHTML +
       '<div class="tablas"><div><h3 class="rotulo">Por nivel</h3>' + filasN + '</div><div><h3 class="rotulo">Por área</h3>' + filasA + '</div></div>' +
       '<details class="det" open><summary><h3>Mapa de calor</h3><span class="micro">Clic para filtrar en la guía</span></summary><div class="mapa">' + mapaHTML() + '</div></details>' +

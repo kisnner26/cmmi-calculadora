@@ -463,3 +463,11 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
 .criterio strong{display:block;color:var(--vc);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 .herramientas summary{cursor:pointer;font-weight:600}
 .herramientas .filtros{position:static;margin:12px 0 0}
+
+.perfil{margin:30px 0}
+.perfil dl{margin:0;border-top:1px solid var(--line2)}
+.perfil dl>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.perfil dd{margin:0;font:400 22px var(--mono)}
+.perfil details{grid-column:1/-1}
+.perfil summary{cursor:pointer;color:var(--vc);font-size:13px}
+.perfil .chip{margin-top:8px}
